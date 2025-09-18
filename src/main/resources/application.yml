@@ -14,6 +14,7 @@ spring:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: none
+      default-schema: envers
     show-sql: true
     properties:
       hibernate:
@@ -24,16 +25,16 @@ spring:
           revision_field_name: rev
           revision_type_field_name: revtype
           store_data_at_delete: true
-          default_schema: public
+          default_schema: envers
 
   # Liquibase configuration
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
-    default-schema: public
+    default-schema: envers
 
 # Server configuration
 server:
-  port: 8080
+  port: 28080
 
 # Logging configuration
 logging:
