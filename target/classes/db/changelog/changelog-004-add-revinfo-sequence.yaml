@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-add-revinfo-sequence
+      author: liquan
+      comment: Add sequence for REVINFO table to fix PostgreSQL compatibility
+      changes:
+        - sql:
+            sql: |
+              CREATE SEQUENCE IF NOT EXISTS revinfo_seq START 1;
+              SELECT setval('revinfo_seq', COALESCE((SELECT MAX(REV) FROM REVINFO), 0) + 1, false);
+              ALTER TABLE REVINFO ALTER COLUMN REV SET DEFAULT nextval('revinfo_seq');

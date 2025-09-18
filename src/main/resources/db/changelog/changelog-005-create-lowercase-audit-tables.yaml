@@ -1,0 +1,150 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-lowercase-audit-tables
+      author: liquan
+      comment: Create audit tables with lowercase names for PostgreSQL compatibility
+      changes:
+        - createTable:
+            tableName: users_aud
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rev
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: revtype
+                  type: SMALLINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: username
+                  type: VARCHAR(50)
+              - column:
+                  name: email
+                  type: VARCHAR(100)
+              - column:
+                  name: first_name
+                  type: VARCHAR(50)
+              - column:
+                  name: last_name
+                  type: VARCHAR(50)
+              - column:
+                  name: created_date
+                  type: TIMESTAMP
+              - column:
+                  name: updated_date
+                  type: TIMESTAMP
+        - addPrimaryKey:
+            tableName: users_aud
+            columnNames: id, rev
+        - addForeignKeyConstraint:
+            baseTableName: users_aud
+            baseColumnNames: rev
+            constraintName: fk_users_aud_rev_lc
+            referencedTableName: revinfo
+            referencedColumnNames: rev
+        - createTable:
+            tableName: products_aud
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rev
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: revtype
+                  type: SMALLINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(100)
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: price
+                  type: DECIMAL(10,2)
+              - column:
+                  name: category
+                  type: VARCHAR(50)
+              - column:
+                  name: in_stock
+                  type: BOOLEAN
+              - column:
+                  name: created_date
+                  type: TIMESTAMP
+              - column:
+                  name: updated_date
+                  type: TIMESTAMP
+        - addPrimaryKey:
+            tableName: products_aud
+            columnNames: id, rev
+        - addForeignKeyConstraint:
+            baseTableName: products_aud
+            baseColumnNames: rev
+            constraintName: fk_products_aud_rev_lc
+            referencedTableName: revinfo
+            referencedColumnNames: rev
+        - createTable:
+            tableName: orders_aud
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rev
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: revtype
+                  type: SMALLINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: BIGINT
+              - column:
+                  name: product_id
+                  type: BIGINT
+              - column:
+                  name: quantity
+                  type: INTEGER
+              - column:
+                  name: total_amount
+                  type: DECIMAL(10,2)
+              - column:
+                  name: order_date
+                  type: TIMESTAMP
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+              - column:
+                  name: created_date
+                  type: TIMESTAMP
+              - column:
+                  name: updated_date
+                  type: TIMESTAMP
+        - addPrimaryKey:
+            tableName: orders_aud
+            columnNames: id, rev
+        - addForeignKeyConstraint:
+            baseTableName: orders_aud
+            baseColumnNames: rev
+            constraintName: fk_orders_aud_rev_lc
+            referencedTableName: revinfo
+            referencedColumnNames: rev
